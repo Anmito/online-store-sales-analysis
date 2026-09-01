@@ -1,4 +1,4 @@
-# Online Stora analysis
+# Online Store analysis
 ## Project overview
 
 In this project, I imported the UCI Online Retail dataset from an Excel file into an SQLite database using Python and Pandas. The dataset was stored in a database table called transactions.
