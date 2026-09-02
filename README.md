@@ -73,3 +73,29 @@ data/monthly_sales_analysis.csv contains the monthly results.
 charts/monthly_revenue.png contains the monthly revenue visualization.
 
 The original Excel dataset and generated SQLite database are excluded from the repository through .gitignore.
+
+
+## Database normalization
+
+The original transactions table was divided into four normalized tables: customers, products, orders, and order_items. Primary keys were used to identify individual rows, while foreign keys were used to define and validate relationships between the tables.
+
+The normalized database contains 4,372 customers, 4,070 products, 25,900 orders, and 541,909 order item rows.
+
+## Advanced JOIN analysis
+
+I used INNER JOIN to connect orders with their product lines through matching invoice numbers. I also used LEFT JOIN to connect orders with customers while preserving orders with missing customer information.
+
+The normalized tables produced the same Top 10 order values as the original transactions table. This helped verify that the data was transferred and joined correctly.
+I also joined the orders, order_items, and products tables to calculate units sold, order counts, and revenue for product-country combinations. Stock codes were used as the primary product identifiers because product descriptions were not fully standardized in the source data.
+
+## Customers without valid orders
+
+I used LEFT JOIN, GROUP BY, and HAVING to identify customers with no valid purchases. The analysis identified 33 customers, approximately 0.75% of all identified customers, who had no valid non-cancelled purchases with positive quantities and prices.
+
+## customer's favorite product
+
+Each customer's favorite product was defined as the product they purchased in the highest total quantity.
+
+Customer 16446 had the largest favorite-product quantity, purchasing 80,995 units of product 23843. Customer 12346 ranked second, purchasing 74,215 units of product 23166. Both results were driven by exceptionally large individual orders and should therefore be interpreted as outliers rather than typical purchasing behavior.
+
+Other notable results included customer 17949 purchasing 11,692 units of product 22197 and customers 16333 and 16422 each purchasing 10,080 units of their respective favorite products.

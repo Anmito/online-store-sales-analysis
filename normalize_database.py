@@ -160,4 +160,5 @@ WHERE invoice_no IS NOT NULL
 
         print(f"{table_name}: {row_count} rows")
 
+
  
