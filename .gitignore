@@ -1,0 +1,8 @@
+Online Retail.xlsx
+Onlinestore.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
